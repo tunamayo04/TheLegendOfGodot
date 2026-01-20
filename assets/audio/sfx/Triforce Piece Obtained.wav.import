@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b2hg1tuqmq8p4"
+path="res://.godot/imported/Triforce Piece Obtained.wav-8fb507c8b70565d4f4ceaea4ec71dcbe.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/Triforce Piece Obtained.wav"
+dest_files=["res://.godot/imported/Triforce Piece Obtained.wav-8fb507c8b70565d4f4ceaea4ec71dcbe.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

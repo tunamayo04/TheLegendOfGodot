@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://cn84vyvjv84wj"]
+
+[ext_resource type="Script" uid="uid://cdjs1ijpem5f4" path="res://scenes/characters/enemies/patrol_route.gd" id="1_tyq3m"]
+
+[node name="PatrolRoute" type="Path2D"]
+script = ExtResource("1_tyq3m")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="."]

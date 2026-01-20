@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bgshf10mgex58"
+path="res://.godot/imported/Flames Shot.wav-213754e8e75f72ade2e97af80728e404.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/Flames Shot.wav"
+dest_files=["res://.godot/imported/Flames Shot.wav-213754e8e75f72ade2e97af80728e404.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

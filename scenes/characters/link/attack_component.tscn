@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bjhc4nkxo0lw"]
+
+[ext_resource type="Script" uid="uid://bv3c4qruwdfkk" path="res://scenes/characters/link/attack_component.gd" id="1_o1l0g"]
+[ext_resource type="AudioStream" uid="uid://bqi3to3jdnqbx" path="res://assets/audio/sfx/Sword Zap SFX.wav" id="2_78dpu"]
+
+[node name="AttackComponent" type="Node2D"]
+script = ExtResource("1_o1l0g")
+
+[node name="AttackSoundPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_78dpu")

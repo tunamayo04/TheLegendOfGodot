@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://cuwavniqe7w3l"]
+
+[ext_resource type="Script" uid="uid://dr7ttmht7rk4g" path="res://scenes/characters/health_component.gd" id="1_a1tyf"]
+[ext_resource type="AudioStream" uid="uid://bjswt3lv4bbvx" path="res://assets/audio/sfx/Player Hurt.wav" id="2_v3dow"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v3dow"]
+
+[node name="HealthComponent" type="Area2D"]
+script = ExtResource("1_a1tyf")
+
+[node name="HurtSoundPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_v3dow")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_v3dow")
+debug_color = Color(0.9061411, 0.282269, 0.2993885, 0.41960785)
+
+[node name="DeathSoundPlayer" type="AudioStreamPlayer2D" parent="."]
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

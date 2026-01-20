@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://gpvogfn0kc7o"]
+
+[ext_resource type="Script" uid="uid://b5xj42bp1s70b" path="res://scenes/maps/teleport_zone.gd" id="1_ugpmw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e6fc4"]
+size = Vector2(16, 12.75)
+
+[node name="TeleportZone" type="Area2D" groups=["teleport_zones"]]
+collision_layer = 2
+script = ExtResource("1_ugpmw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_e6fc4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

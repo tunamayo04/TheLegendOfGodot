@@ -1,0 +1,202 @@
+[gd_scene load_steps=13 format=3 uid="uid://cuwneaojo1adw"]
+
+[ext_resource type="Texture2D" uid="uid://beoitqgjh2k1p" path="res://assets/sprites/hud.png" id="1_ahhtf"]
+[ext_resource type="Script" uid="uid://b1kth56b25dig" path="res://scenes/hud.gd" id="1_oo0fn"]
+[ext_resource type="PackedScene" uid="uid://c70odi4ahla65" path="res://scenes/hud_heart.tscn" id="3_5ysmq"]
+[ext_resource type="PackedScene" uid="uid://bw12icmqd87sg" path="res://scenes/hud_item.tscn" id="3_6fi6k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oo0fn"]
+atlas = ExtResource("1_ahhtf")
+region = Rect2(72, 8, 32, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ysmq"]
+atlas = ExtResource("1_ahhtf")
+region = Rect2(72, 16, 32, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6fi6k"]
+atlas = ExtResource("1_ahhtf")
+region = Rect2(72, 24, 32, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ahhtf"]
+atlas = ExtResource("1_ahhtf")
+region = Rect2(139, 8, 18, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uo2fv"]
+atlas = ExtResource("1_ahhtf")
+region = Rect2(115, 8, 18, 29)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_047uy"]
+atlas = ExtResource("1_ahhtf")
+region = Rect2(8.038727, 47.86151, 64.002625, 32.185066)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5pdws"]
+atlas = ExtResource("1_ahhtf")
+region = Rect2(184, 40, 8, 8)
+
+[sub_resource type="GDScript" id="GDScript_hd3ao"]
+script/source = "extends Sprite2D
+
+@export var full_heart: AtlasTexture
+@export var half_heart: AtlasTexture
+@export var empty_heart: AtlasTexture
+@export var no_heart: AtlasTexture
+
+func _ready() -> void:
+	set_full_heart()
+
+func set_full_heart() -> void:
+	texture = full_heart
+"
+
+[node name="CanvasLayer" type="CanvasLayer" node_paths=PackedStringArray("item_a", "item_b", "hearts")]
+script = ExtResource("1_oo0fn")
+item_a = NodePath("Background/ItemA/HudItem")
+item_b = NodePath("Background/ItemB/HudItem")
+hearts = NodePath("Background/Hearts")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1024.0
+offset_bottom = 184.0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Background"]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 26.0
+offset_right = 328.0
+offset_bottom = 148.0
+color = Color(0.27752772, 0.27752772, 0.27752772, 1)
+
+[node name="Rupees" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(413, 42)
+scale = Vector2(4, 4)
+texture = SubResource("AtlasTexture_oo0fn")
+
+[node name="Keys" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(413, 97)
+scale = Vector2(4, 4)
+texture = SubResource("AtlasTexture_5ysmq")
+
+[node name="Bombs" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(413, 130)
+scale = Vector2(4, 4)
+texture = SubResource("AtlasTexture_6fi6k")
+
+[node name="ItemA" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(652, 87)
+scale = Vector2(4, 4)
+texture = SubResource("AtlasTexture_ahhtf")
+
+[node name="HudItem" parent="Background/ItemA" instance=ExtResource("3_6fi6k")]
+position = Vector2(0, 1.5)
+
+[node name="ItemB" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(561, 87)
+scale = Vector2(4, 4)
+texture = SubResource("AtlasTexture_uo2fv")
+
+[node name="HudItem" parent="Background/ItemB" instance=ExtResource("3_6fi6k")]
+position = Vector2(0, 1.5)
+
+[node name="Hearts" type="Sprite2D" parent="Background"]
+texture_filter = 1
+position = Vector2(862, 88)
+scale = Vector2(4, 4)
+texture = SubResource("AtlasTexture_047uy")
+
+[node name="HudHeart9" parent="Background/Hearts" instance=ExtResource("3_5ysmq")]
+position = Vector2(28, 4)
+scale = Vector2(1, 1)
+texture = SubResource("AtlasTexture_5pdws")
+script = SubResource("GDScript_hd3ao")
+
+[node name="HudHeart10" parent="Background/Hearts" instance=ExtResource("3_5ysmq")]
+position = Vector2(20, 4)
+scale = Vector2(1, 1)
+texture = SubResource("AtlasTexture_5pdws")
+script = SubResource("GDScript_hd3ao")
+
+[node name="HudHeart11" parent="Background/Hearts" instance=ExtResource("3_5ysmq")]
+position = Vector2(12, 4)
+scale = Vector2(1, 1)
+texture = SubResource("AtlasTexture_5pdws")
+script = SubResource("GDScript_hd3ao")
+
+[node name="HudHeart12" parent="Background/Hearts" instance=ExtResource("3_5ysmq")]
+position = Vector2(4, 4)
+scale = Vector2(1, 1)
+texture = SubResource("AtlasTexture_5pdws")
+script = SubResource("GDScript_hd3ao")
+
+[node name="HudHeart13" parent="Background/Hearts" instance=ExtResource("3_5ysmq")]
+position = Vector2(-4, 4)
+scale = Vector2(1, 1)
+texture = SubResource("AtlasTexture_5pdws")
+script = SubResource("GDScript_hd3ao")
+
+[node name="HudHeart14" parent="Background/Hearts" instance=ExtResource("3_5ysmq")]
+position = Vector2(-12, 4)
+scale = Vector2(1, 1)
+texture = SubResource("AtlasTexture_5pdws")
+script = SubResource("GDScript_hd3ao")
+
+[node name="HudHeart15" parent="Background/Hearts" instance=ExtResource("3_5ysmq")]
+position = Vector2(-20, 4)
+scale = Vector2(1, 1)
+texture = SubResource("AtlasTexture_5pdws")
+script = SubResource("GDScript_hd3ao")
+
+[node name="HudHeart16" parent="Background/Hearts" instance=ExtResource("3_5ysmq")]
+position = Vector2(-28, 4)
+scale = Vector2(1, 1)
+
+[node name="HudHeart8" parent="Background/Hearts" instance=ExtResource("3_5ysmq")]
+position = Vector2(28, 12)
+scale = Vector2(1, 1)
+texture = SubResource("AtlasTexture_5pdws")
+script = SubResource("GDScript_hd3ao")
+
+[node name="HudHeart7" parent="Background/Hearts" instance=ExtResource("3_5ysmq")]
+position = Vector2(20, 12)
+scale = Vector2(1, 1)
+texture = SubResource("AtlasTexture_5pdws")
+script = SubResource("GDScript_hd3ao")
+
+[node name="HudHeart6" parent="Background/Hearts" instance=ExtResource("3_5ysmq")]
+position = Vector2(12, 12)
+scale = Vector2(1, 1)
+texture = SubResource("AtlasTexture_5pdws")
+script = SubResource("GDScript_hd3ao")
+
+[node name="HudHeart5" parent="Background/Hearts" instance=ExtResource("3_5ysmq")]
+position = Vector2(4, 12)
+scale = Vector2(1, 1)
+texture = SubResource("AtlasTexture_5pdws")
+script = SubResource("GDScript_hd3ao")
+
+[node name="HudHeart4" parent="Background/Hearts" instance=ExtResource("3_5ysmq")]
+position = Vector2(-4, 12)
+scale = Vector2(1, 1)
+texture = SubResource("AtlasTexture_5pdws")
+script = SubResource("GDScript_hd3ao")
+
+[node name="HudHeart3" parent="Background/Hearts" instance=ExtResource("3_5ysmq")]
+position = Vector2(-12, 12)
+scale = Vector2(1, 1)
+texture = SubResource("AtlasTexture_5pdws")
+script = SubResource("GDScript_hd3ao")
+
+[node name="HudHeart2" parent="Background/Hearts" instance=ExtResource("3_5ysmq")]
+position = Vector2(-20, 12)
+scale = Vector2(1, 1)
+texture = SubResource("AtlasTexture_5pdws")
+script = SubResource("GDScript_hd3ao")
+
+[node name="HudHeart" parent="Background/Hearts" instance=ExtResource("3_5ysmq")]
+position = Vector2(-28, 12)
+scale = Vector2(1, 1)

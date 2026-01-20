@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://drixbp7lx7gd0"
+path="res://.godot/imported/Boss Zapped.wav-451e1ad268e625619aca5271c42a860e.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/Boss Zapped.wav"
+dest_files=["res://.godot/imported/Boss Zapped.wav-451e1ad268e625619aca5271c42a860e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

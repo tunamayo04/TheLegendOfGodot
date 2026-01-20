@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://c8lgt61onc1ka"]
+
+[ext_resource type="Script" uid="uid://d4arblynw3xrt" path="res://scenes/collectibles/collectible.gd" id="1_lb3xb"]
+[ext_resource type="AudioStream" uid="uid://ddrn3io4mk067" path="res://assets/audio/sfx/Item Received.wav" id="2_irp14"]
+[ext_resource type="AudioStream" uid="uid://dreibcq3sfip5" path="res://assets/audio/sfx/Item Obtained.wav" id="3_vpkcn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_irp14"]
+
+[node name="Collectible" type="Area2D"]
+collision_layer = 4
+script = ExtResource("1_lb3xb")
+type = "wooden_sword"
+is_key_item = true
+pickup_sound = ExtResource("3_vpkcn")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_irp14")
+
+[node name="KeyItemSoundPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_irp14")
+
+[node name="PickupSoundPlayer" type="AudioStreamPlayer2D" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dvtb5mhq615n6"
+path="res://.godot/imported/Two Zap Bolts.wav-80daf87261d1a645d04f85f995dc6904.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/Two Zap Bolts.wav"
+dest_files=["res://.godot/imported/Two Zap Bolts.wav-80daf87261d1a645d04f85f995dc6904.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

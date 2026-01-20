@@ -1,0 +1,42 @@
+class_name HealthComponent
+extends Node
+
+signal health_changed(new_health: float, new_max_health: float)
+signal health_depleted
+
+@export var hurt_sound: AudioStream
+@export var death_sound: AudioStream
+@export var max_health: float
+@onready var current_health: float = max_health
+
+func _ready() -> void:
+	if hurt_sound != null:
+		$HurtSoundPlayer.stream = hurt_sound
+	if death_sound != null:
+		$DeathSoundPlayer.stream = death_sound
+
+func damage(amount: float) -> void:
+	$HurtSoundPlayer.play()
+	
+	current_health = max(current_health - amount, 0)
+	health_changed.emit(current_health, max_health)
+	
+	if (current_health <= 0):
+		health_depleted.emit()
+		$DeathSoundPlayer.play()
+
+func add_max_health(amount: float) -> void:
+	max_health += amount
+	health_changed.emit(current_health, max_health)
+
+func replete_health() -> void:
+	current_health = max_health
+	health_changed.emit(current_health, max_health)
+	
+func set_health(amount: float) -> void:
+	current_health = max(min(0, amount), max_health)
+	health_changed.emit(current_health, max_health)
+
+func _on_area_entered(area: Area2D) -> void:
+	if area is HitBox:
+		damage(area.damage)

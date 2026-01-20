@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dm4hh2sxu7n8k"
+path="res://.godot/imported/The Triforce Reveals Ganon.wav-80488f0839b266c7b6b20a95ce8b3771.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/The Triforce Reveals Ganon.wav"
+dest_files=["res://.godot/imported/The Triforce Reveals Ganon.wav-80488f0839b266c7b6b20a95ce8b3771.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

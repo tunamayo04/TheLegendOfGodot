@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://b1qkxvo80hct4"]
+
+[ext_resource type="Script" uid="uid://bh8evhphuw5dg" path="res://scenes/characters/projectiles/projectile.gd" id="1_jubt7"]
+[ext_resource type="PackedScene" uid="uid://bhvwmse8w42pa" path="res://scenes/characters/hitbox.tscn" id="1_lg4n1"]
+
+[node name="Projectile" type="Node2D"]
+scale = Vector2(4, 4)
+script = ExtResource("1_jubt7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+
+[node name="HitBox" parent="." instance=ExtResource("1_lg4n1")]
+collision_layer = 8
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://b1xjva1ewm28h"]
+
+[ext_resource type="Script" uid="uid://1opdjjbsoghb" path="res://scenes/maps/area_manager.gd" id="1_h1hmo"]
+[ext_resource type="AudioStream" uid="uid://thh3axifajg4" path="res://assets/audio/sfx/Walking on Stairs.wav" id="2_m8ado"]
+
+[node name="AreaManager" type="Node" node_paths=PackedStringArray("audio_player")]
+script = ExtResource("1_h1hmo")
+audio_player = NodePath("AudioStreamPlayer2D")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_m8ado")

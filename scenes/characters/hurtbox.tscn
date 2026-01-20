@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bnw1uhr6m1ow6"]
+
+[ext_resource type="Script" uid="uid://dr7ttmht7rk4g" path="res://scenes/characters/health_component.gd" id="1_cig4x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yipnw"]
+size = Vector2(12, 12)
+
+[node name="HurtBox" type="Area2D"]
+script = ExtResource("1_cig4x")
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_yipnw")
+debug_color = Color(0.99763614, 0, 0.17165193, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

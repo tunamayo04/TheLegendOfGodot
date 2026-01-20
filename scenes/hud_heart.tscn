@@ -1,0 +1,34 @@
+[gd_scene load_steps=8 format=3 uid="uid://c70odi4ahla65"]
+
+[ext_resource type="Script" uid="uid://cohj5j4cyj00r" path="res://scenes/hud_heart.gd" id="1_svq67"]
+[ext_resource type="Texture2D" uid="uid://beoitqgjh2k1p" path="res://assets/sprites/hud.png" id="2_s1t15"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oawit"]
+atlas = ExtResource("2_s1t15")
+region = Rect2(184, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1t15"]
+atlas = ExtResource("2_s1t15")
+region = Rect2(184, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m57ss"]
+atlas = ExtResource("2_s1t15")
+region = Rect2(176, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_axpn6"]
+atlas = ExtResource("2_s1t15")
+region = Rect2(168, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ga77x"]
+atlas = ExtResource("2_s1t15")
+region = Rect2(192, 40, 8, 8)
+
+[node name="HudHeart" type="Sprite2D"]
+texture_filter = 1
+scale = Vector2(4, 4)
+texture = SubResource("AtlasTexture_oawit")
+script = ExtResource("1_svq67")
+full_heart = SubResource("AtlasTexture_s1t15")
+half_heart = SubResource("AtlasTexture_m57ss")
+empty_heart = SubResource("AtlasTexture_axpn6")
+no_heart = SubResource("AtlasTexture_ga77x")

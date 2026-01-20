@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c2p732cmru23i"
+path="res://.godot/imported/Power Zap.wav-77a7f377c91a041c6b0faf273c89afdb.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/Power Zap.wav"
+dest_files=["res://.godot/imported/Power Zap.wav-77a7f377c91a041c6b0faf273c89afdb.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

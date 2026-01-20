@@ -1,0 +1,23 @@
+[gd_scene load_steps=6 format=3 uid="uid://bw12icmqd87sg"]
+
+[ext_resource type="Script" uid="uid://bcjkr2moq02qk" path="res://scenes/hud_item.gd" id="1_wgrwe"]
+[ext_resource type="Texture2D" uid="uid://beoitqgjh2k1p" path="res://assets/sprites/hud.png" id="3_wehcx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5p3kc"]
+atlas = ExtResource("3_wehcx")
+region = Rect2(84.015, 56, 8, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wehcx"]
+atlas = ExtResource("3_wehcx")
+region = Rect2(0, 0, 8, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bp4f6"]
+atlas = ExtResource("3_wehcx")
+region = Rect2(112, 56, 8, 16)
+
+[node name="HudItem" type="Sprite2D"]
+texture_filter = 1
+texture = SubResource("AtlasTexture_5p3kc")
+script = ExtResource("1_wgrwe")
+none = SubResource("AtlasTexture_wehcx")
+wooden_sword = SubResource("AtlasTexture_bp4f6")

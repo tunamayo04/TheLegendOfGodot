@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dgjg7vi0spcf4"]
+
+[ext_resource type="PackedScene" uid="uid://b1qkxvo80hct4" path="res://scenes/characters/projectiles/projectile.tscn" id="1_tc8tk"]
+[ext_resource type="Texture2D" uid="uid://cvtiaxr5wgxq3" path="res://assets/sprites/enemies.png" id="2_1tj8b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_22ith"]
+atlas = ExtResource("2_1tj8b")
+region = Rect2(68, 2, 8, 10)
+
+[node name="Rock" instance=ExtResource("1_tc8tk")]
+
+[node name="Sprite2D" parent="." index="0"]
+texture = SubResource("AtlasTexture_22ith")
+
+[node name="HitBox" parent="." index="1"]
+position = Vector2(0, 1)
+scale = Vector2(0.4647877, 0.4591061)
+damage = 0.5

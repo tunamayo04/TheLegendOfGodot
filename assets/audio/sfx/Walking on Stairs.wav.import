@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://thh3axifajg4"
+path="res://.godot/imported/Walking on Stairs.wav-1acfb9f4f6a0c6afdd47f8ec44b1e72d.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/Walking on Stairs.wav"
+dest_files=["res://.godot/imported/Walking on Stairs.wav-1acfb9f4f6a0c6afdd47f8ec44b1e72d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
