@@ -14,6 +14,13 @@ func _ready() -> void:
 	attack_component.movement_component = movement_component
 	attack_component.sprite = sprite
 	
+	health_component.health_changed.connect(func(current_health: float, max_health: float) -> void: 
+		if current_health < max_health:
+			attack_component.can_use_sword_beam = false
+		else:
+			attack_component.can_use_sword_beam = true
+	)
+	
 	connect_collectibles()
 	
 	GameManager.add_collected_item("wooden_sword")

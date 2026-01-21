@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b7cj86qqsuhqo" path="res://assets/sprites/overworld_tileset.png" id="1_m1b5j"]
 [ext_resource type="PackedScene" uid="uid://gpvogfn0kc7o" path="res://scenes/maps/teleport_zone.tscn" id="2_dhehw"]
 [ext_resource type="PackedScene" uid="uid://cn84vyvjv84wj" path="res://scenes/characters/enemies/patrol_route.tscn" id="3_dhehw"]
-[ext_resource type="PackedScene" uid="uid://doersyqwnpl01" path="res://scenes/characters/enemies/octorok.tscn" id="3_qtxdc"]
+[ext_resource type="PackedScene" uid="uid://doersyqwnpl01" path="res://scenes/characters/enemies/octorok_red.tscn" id="3_qtxdc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mgivv"]
 texture = ExtResource("1_m1b5j")

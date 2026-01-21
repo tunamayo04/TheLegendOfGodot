@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://y4e2f0daakec"]
+
+[ext_resource type="PackedScene" uid="uid://b1qkxvo80hct4" path="res://scenes/characters/projectiles/projectile.tscn" id="1_jujbj"]
+[ext_resource type="Texture2D" uid="uid://bebdf7bw73v76" path="res://assets/sprites/items.png" id="2_ny01p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6megx"]
+atlas = ExtResource("2_ny01p")
+region = Rect2(104, 0, 8, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u22b1"]
+atlas = ExtResource("2_ny01p")
+region = Rect2(104, 16, 8, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jujbj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6megx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u22b1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="SwordBeam" instance=ExtResource("1_jujbj")]
+rotation = 1.5707964
+
+[node name="Sprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_jujbj")
+frame_progress = 0.7297147
+
+[node name="HitBox" parent="." index="1"]
+position = Vector2(-0.5, 0)
+scale = Vector2(0.29000002, 1.12)
+collision_layer = 1
+collision_mask = 8
+damage = 0.5

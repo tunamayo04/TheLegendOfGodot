@@ -8,6 +8,10 @@ signal item_equipped_b(key: String)
 	"wooden_sword": preload("uid://cqhvgifucvv6f")
 }
 
+@export var sword_beam: PackedScene
+@export var sword_beam_speed: float = 400.0
+var can_use_sword_beam: bool = true
+
 var item_a: PackedScene = null
 var item_b: PackedScene = null
 
@@ -65,6 +69,14 @@ func use_item(item: PackedScene) -> void:
 	add_child(weapon)
 
 	$AttackSoundPlayer.play()
+	
+	# Sword beam
+	if can_use_sword_beam:
+		var beam: Projectile = sword_beam.instantiate()
+		beam.global_position = weapon.global_position
+		beam.global_rotation = weapon.global_rotation
+		get_tree().current_scene.add_child(beam)
+		beam.impulse(movement_component.facing_direction * sword_beam_speed)
 
 	await get_tree().create_timer(0.2).timeout
 

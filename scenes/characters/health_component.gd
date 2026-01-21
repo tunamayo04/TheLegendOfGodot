@@ -15,6 +15,12 @@ func _ready() -> void:
 	if death_sound != null:
 		$DeathSoundPlayer.stream = death_sound
 
+func disable() -> void:
+	$CollisionShape2D.set_deferred("disabled", true)
+	
+func enable() -> void:
+	$CollisionShape2D.set_deferred("disabled", false)
+
 func damage(amount: float) -> void:
 	$HurtSoundPlayer.play()
 	

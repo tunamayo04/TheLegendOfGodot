@@ -11,6 +11,6 @@ func _ready() -> void:
 func _on_health_component_health_depleted() -> void:
 	death.emit()
 	$HitBox.queue_free()
-	#$HealthComponent.queue_free()
+	$HealthComponent.disable()
 	$AnimatedSprite2D.play("death")
 	$AnimatedSprite2D.connect("animation_finished", queue_free)
