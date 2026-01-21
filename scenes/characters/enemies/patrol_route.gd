@@ -8,11 +8,11 @@ extends Path2D
 var can_move: bool = true
 
 func _ready() -> void:
-	var enemy: Enemy = enemy.instantiate()
-	enemy.rotation_degrees = starting_rotation
-	$PathFollow2D.add_child(enemy)
+	var enemy_instance: Enemy = enemy.instantiate()
+	enemy_instance.rotation_degrees = starting_rotation
+	$PathFollow2D.add_child(enemy_instance)
 	
-	enemy.death.connect(func() -> void: 
+	enemy_instance.death.connect(func() -> void: 
 		can_move = false
 	)
 

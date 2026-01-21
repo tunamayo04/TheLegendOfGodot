@@ -1,9 +1,10 @@
-[gd_scene load_steps=13 format=3 uid="uid://cuwneaojo1adw"]
+[gd_scene load_steps=14 format=3 uid="uid://cuwneaojo1adw"]
 
 [ext_resource type="Texture2D" uid="uid://beoitqgjh2k1p" path="res://assets/sprites/hud.png" id="1_ahhtf"]
 [ext_resource type="Script" uid="uid://b1kth56b25dig" path="res://scenes/hud.gd" id="1_oo0fn"]
 [ext_resource type="PackedScene" uid="uid://c70odi4ahla65" path="res://scenes/hud_heart.tscn" id="3_5ysmq"]
 [ext_resource type="PackedScene" uid="uid://bw12icmqd87sg" path="res://scenes/hud_item.tscn" id="3_6fi6k"]
+[ext_resource type="PackedScene" uid="uid://blexdlovpheg" path="res://scenes/hud_character.tscn" id="3_uo2fv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_oo0fn"]
 atlas = ExtResource("1_ahhtf")
@@ -48,8 +49,9 @@ func set_full_heart() -> void:
 	texture = full_heart
 "
 
-[node name="CanvasLayer" type="CanvasLayer" node_paths=PackedStringArray("item_a", "item_b", "hearts")]
+[node name="CanvasLayer" type="CanvasLayer" node_paths=PackedStringArray("rupees_chars", "item_a", "item_b", "hearts")]
 script = ExtResource("1_oo0fn")
+rupees_chars = NodePath("Background/Rupees")
 item_a = NodePath("Background/ItemA/HudItem")
 item_b = NodePath("Background/ItemB/HudItem")
 hearts = NodePath("Background/Hearts")
@@ -72,6 +74,15 @@ texture_filter = 1
 position = Vector2(413, 42)
 scale = Vector2(4, 4)
 texture = SubResource("AtlasTexture_oo0fn")
+
+[node name="Character1" parent="Background/Rupees" instance=ExtResource("3_uo2fv")]
+position = Vector2(-4, 0)
+
+[node name="Character2" parent="Background/Rupees" instance=ExtResource("3_uo2fv")]
+position = Vector2(4, 0)
+
+[node name="Character3" parent="Background/Rupees" instance=ExtResource("3_uo2fv")]
+position = Vector2(12, 0)
 
 [node name="Keys" type="Sprite2D" parent="Background"]
 texture_filter = 1

@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://dcydho7y88j37"]
+
+[ext_resource type="PackedScene" uid="uid://c8lgt61onc1ka" path="res://scenes/collectibles/collectible.tscn" id="1_2b4ow"]
+[ext_resource type="Texture2D" uid="uid://bebdf7bw73v76" path="res://assets/sprites/items.png" id="3_nc4yr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6q4jh"]
+atlas = ExtResource("3_nc4yr")
+region = Rect2(72, 16, 8, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r03pv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6q4jh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="FiveRupee" groups=["collectibles"] instance=ExtResource("1_2b4ow")]
+type = "five_rupee"
+is_key_item = false
+value = 5
+
+[node name="Sprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_r03pv")
+frame_progress = 0.15911661

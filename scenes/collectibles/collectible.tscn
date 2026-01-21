@@ -6,14 +6,14 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_irp14"]
 
-[node name="Collectible" type="Area2D"]
+[node name="Collectible" type="Area2D" groups=["collectibles"]]
 collision_layer = 4
 script = ExtResource("1_lb3xb")
 type = "wooden_sword"
 is_key_item = true
 pickup_sound = ExtResource("3_vpkcn")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -26,3 +26,4 @@ stream = ExtResource("2_irp14")
 [node name="PickupSoundPlayer" type="AudioStreamPlayer2D" parent="."]
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="finished" from="PickupSoundPlayer" to="." method="_on_pickup_sound_player_finished"]

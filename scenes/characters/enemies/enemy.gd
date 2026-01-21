@@ -10,6 +10,7 @@ func _ready() -> void:
 
 func _on_health_component_health_depleted() -> void:
 	death.emit()
+	global_rotation = 0
 	$HitBox.queue_free()
 	$HealthComponent.disable()
 	$AnimatedSprite2D.play("death")

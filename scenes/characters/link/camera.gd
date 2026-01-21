@@ -7,5 +7,5 @@ func move(world_position: Vector2) -> void:
 
 	global_position = Vector2(
 		room_x * Global.ROOM_W + Global.ROOM_W / 2,
-		(room_y * Global.ROOM_H + Global.ROOM_H / 2) - (1.55 * 16 * Global.GLOBAL_SCALE)
+		(room_y * Global.ROOM_H + Global.ROOM_H / 2) - (1.5 * 16 * Global.GLOBAL_SCALE)
 	)

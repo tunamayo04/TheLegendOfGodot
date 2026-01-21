@@ -1,0 +1,73 @@
+[gd_scene load_steps=16 format=3 uid="uid://blexdlovpheg"]
+
+[ext_resource type="Texture2D" uid="uid://beoitqgjh2k1p" path="res://assets/sprites/hud.png" id="1_kkbqx"]
+[ext_resource type="Script" uid="uid://b0ihx1ji0hvgs" path="res://scenes/hud_character.gd" id="2_ntoq2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hd3ao"]
+atlas = ExtResource("1_kkbqx")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kkbqx"]
+atlas = ExtResource("1_kkbqx")
+region = Rect2(72, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntoq2"]
+atlas = ExtResource("1_kkbqx")
+region = Rect2(80, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aw8ea"]
+atlas = ExtResource("1_kkbqx")
+region = Rect2(88, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n3wt0"]
+atlas = ExtResource("1_kkbqx")
+region = Rect2(96, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4dwgq"]
+atlas = ExtResource("1_kkbqx")
+region = Rect2(104, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2q6bn"]
+atlas = ExtResource("1_kkbqx")
+region = Rect2(112, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdkse"]
+atlas = ExtResource("1_kkbqx")
+region = Rect2(120, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8owp7"]
+atlas = ExtResource("1_kkbqx")
+region = Rect2(128, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxciu"]
+atlas = ExtResource("1_kkbqx")
+region = Rect2(136, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qb2ps"]
+atlas = ExtResource("1_kkbqx")
+region = Rect2(144, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t6jh6"]
+atlas = ExtResource("1_kkbqx")
+region = Rect2(152, 40, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nsqhu"]
+atlas = ExtResource("1_kkbqx")
+region = Rect2(0, 0, 8, 8)
+
+[node name="Character1" type="Sprite2D"]
+texture_filter = 1
+texture = SubResource("AtlasTexture_hd3ao")
+script = ExtResource("2_ntoq2")
+x = SubResource("AtlasTexture_kkbqx")
+zero = SubResource("AtlasTexture_ntoq2")
+one = SubResource("AtlasTexture_aw8ea")
+two = SubResource("AtlasTexture_n3wt0")
+three = SubResource("AtlasTexture_4dwgq")
+four = SubResource("AtlasTexture_2q6bn")
+five = SubResource("AtlasTexture_kdkse")
+six = SubResource("AtlasTexture_8owp7")
+seven = SubResource("AtlasTexture_bxciu")
+eight = SubResource("AtlasTexture_qb2ps")
+nine = SubResource("AtlasTexture_t6jh6")
+none = SubResource("AtlasTexture_nsqhu")

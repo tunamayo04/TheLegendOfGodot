@@ -1,20 +1,31 @@
-[gd_scene load_steps=6 format=3 uid="uid://co1k4ginh6ilm"]
+[gd_scene load_steps=7 format=3 uid="uid://co1k4ginh6ilm"]
 
 [ext_resource type="Texture2D" uid="uid://bebdf7bw73v76" path="res://assets/sprites/items.png" id="1_aw6ah"]
 [ext_resource type="PackedScene" uid="uid://c8lgt61onc1ka" path="res://scenes/collectibles/collectible.tscn" id="3_b6f8s"]
 [ext_resource type="AudioStream" uid="uid://ddrn3io4mk067" path="res://assets/audio/sfx/Item Received.wav" id="3_vpkcn"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dswgg"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_vpkcn"]
 atlas = ExtResource("1_aw6ah")
-region = Rect2(104, 0, 7, 16)
+region = Rect2(104, 0, 8, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b6f8s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vpkcn")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dswgg"]
 size = Vector2(6, 16)
 
-[node name="WoodenSword" groups=["collectibles"] instance=ExtResource("3_b6f8s")]
+[node name="WoodenSword" instance=ExtResource("3_b6f8s")]
 
 [node name="Sprite2D" parent="." index="0"]
-texture = SubResource("AtlasTexture_dswgg")
+sprite_frames = SubResource("SpriteFrames_b6f8s")
 
 [node name="CollisionShape2D" parent="." index="1"]
 position = Vector2(0, 0)

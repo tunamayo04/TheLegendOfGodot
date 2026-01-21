@@ -1,15 +1,20 @@
 class_name Hud
 extends CanvasLayer
 
+@export var rupees_chars: Node2D
 @export var item_a: HudItem
 @export var item_b: HudItem
 @export var hearts: Node2D
 @export var player: Player
 
 @onready var health: HealthComponent = player.health_component
+@onready var rupee_manager: RupeeManager = player.rupee_manager
 
 func _ready() -> void:
 	health.health_changed.connect(_update_hearts)
+	
+	rupee_manager.rupees_changed.connect(_update_rupees)
+	
 	player.attack_component.item_equipped_a.connect(_update_item_a)
 	player.attack_component.item_equipped_b.connect(_update_item_b)
 	
@@ -43,3 +48,15 @@ func _update_item_a(item: String) -> void:
 
 func _update_item_b(item: String) -> void:
 	pass
+
+func _update_rupees(rupees: int) -> void:
+	var characters: Array[Node] = rupees_chars.get_children()
+	
+	var rupees_str: String = str(rupees)
+	if len(rupees_str) == 2:
+		rupees_str = "x" + rupees_str
+	elif len(rupees_str) == 1:
+		rupees_str = "x" + rupees_str + " "
+	
+	for i: int in range(0, 3):
+		characters[i].texture = characters[i].char_dict[rupees_str[i]]

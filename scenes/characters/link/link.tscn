@@ -1,10 +1,11 @@
-[gd_scene load_steps=20 format=3 uid="uid://b513f0svvwb6u"]
+[gd_scene load_steps=21 format=3 uid="uid://b513f0svvwb6u"]
 
 [ext_resource type="Script" uid="uid://do41pnfc3kpw2" path="res://scenes/characters/link/link.gd" id="2_g77xq"]
 [ext_resource type="Texture2D" uid="uid://b0ag1tx0rcs6q" path="res://assets/sprites/link.png" id="2_oi62t"]
 [ext_resource type="PackedScene" uid="uid://y4e2f0daakec" path="res://scenes/characters/projectiles/sword_beam.tscn" id="3_wjbbv"]
 [ext_resource type="Script" uid="uid://dtmncds2qsfyv" path="res://scenes/characters/link/camera.gd" id="4_oirdi"]
 [ext_resource type="PackedScene" uid="uid://cuwavniqe7w3l" path="res://scenes/characters/health_component.tscn" id="4_spwdo"]
+[ext_resource type="PackedScene" uid="uid://x0sk1qjfqns2" path="res://scenes/characters/link/rupee_manager.tscn" id="5_lgj31"]
 [ext_resource type="PackedScene" uid="uid://bjhc4nkxo0lw" path="res://scenes/characters/link/attack_component.tscn" id="7_g0vu7"]
 [ext_resource type="PackedScene" uid="uid://ddnhqvwja20uo" path="res://scenes/characters/link/movement_component.tscn" id="8_lgj31"]
 
@@ -119,11 +120,12 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g77xq"]
 size = Vector2(8, 12.881321)
 
-[node name="Link" type="CharacterBody2D" node_paths=PackedStringArray("attack_component", "movement_component", "health_component", "camera", "sprite")]
+[node name="Link" type="CharacterBody2D" node_paths=PackedStringArray("rupee_manager", "attack_component", "movement_component", "health_component", "camera", "sprite")]
 texture_filter = 1
 scale = Vector2(4, 4)
 collision_mask = 14
 script = ExtResource("2_g77xq")
+rupee_manager = NodePath("RupeeManager")
 attack_component = NodePath("AttackComponent")
 movement_component = NodePath("MovementComponent")
 health_component = NodePath("HealthComponent")
@@ -134,6 +136,8 @@ sprite = NodePath("Sprite")
 sword_beam = ExtResource("3_wjbbv")
 
 [node name="MovementComponent" parent="." instance=ExtResource("8_lgj31")]
+
+[node name="RupeeManager" parent="." instance=ExtResource("5_lgj31")]
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 texture_filter = 1

@@ -1,9 +1,11 @@
-[gd_scene load_steps=13 format=4 uid="uid://cxyu4dl8e2mrf"]
+[gd_scene load_steps=15 format=4 uid="uid://cxyu4dl8e2mrf"]
 
 [ext_resource type="Texture2D" uid="uid://b7cj86qqsuhqo" path="res://assets/sprites/overworld_tileset.png" id="1_m1b5j"]
 [ext_resource type="PackedScene" uid="uid://gpvogfn0kc7o" path="res://scenes/maps/teleport_zone.tscn" id="2_dhehw"]
 [ext_resource type="PackedScene" uid="uid://cn84vyvjv84wj" path="res://scenes/characters/enemies/patrol_route.tscn" id="3_dhehw"]
 [ext_resource type="PackedScene" uid="uid://doersyqwnpl01" path="res://scenes/characters/enemies/octorok_red.tscn" id="3_qtxdc"]
+[ext_resource type="PackedScene" uid="uid://dcydho7y88j37" path="res://scenes/collectibles/five_rupee.tscn" id="5_cxmms"]
+[ext_resource type="PackedScene" uid="uid://sfrfsh5ckvpy" path="res://scenes/collectibles/one_rupee.tscn" id="6_kebqv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mgivv"]
 texture = ExtResource("1_m1b5j")
@@ -1765,9 +1767,9 @@ sources/0 = SubResource("TileSetAtlasSource_qtxdc")
 
 [sub_resource type="Curve2D" id="Curve2D_dhehw"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 8, -18, 0, 0, 0, 0, 40, -18, 0, 0, 0, 0, 40, 14, 0, 0, 0, 0, 8, 14, 0, 0, 0, 0, 8, -18, 0, 0, 0, 0, 8, -18)
+"points": PackedVector2Array(0, 0, 0, 0, 8, -18, 0, 0, 0, 0, 40, -18, 0, 0, 0, 0, 40, 14, 0, 0, 0, 0, 8, 14, 0, 0, 0, 0, 8, -18, 0, 0, 0, 0, 8, -18, 0, 0, 0, 0, -22, -16)
 }
-point_count = 6
+point_count = 7
 
 [sub_resource type="Curve2D" id="Curve2D_fokj1"]
 _data = {
@@ -1818,3 +1820,10 @@ curve = SubResource("Curve2D_cxmms")
 enemy = ExtResource("3_qtxdc")
 speed = 0.1
 starting_rotation = 270.0
+
+[node name="FiveRupee" parent="." instance=ExtResource("5_cxmms")]
+position = Vector2(127, 20)
+is_key_item = false
+
+[node name="OneRupee" parent="." instance=ExtResource("6_kebqv")]
+position = Vector2(56, 72)
