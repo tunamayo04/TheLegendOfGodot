@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dcovupa06a8jg"]
+
+[ext_resource type="Script" uid="uid://br18v3n7faa3e" path="res://scenes/maps/locked_door.gd" id="1_ogyde"]
+[ext_resource type="AudioStream" uid="uid://bm0t3ce03pfcc" path="res://assets/audio/sfx/Door Opened.wav" id="2_4s3bl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4s3bl"]
+
+[node name="LockedDoor" type="Area2D"]
+script = ExtResource("1_ogyde")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_4s3bl")
+debug_color = Color(0.8910163, 0.00024816216, 0.7930408, 0.41960785)
+
+[node name="DoorOpeningSoundPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_4s3bl")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

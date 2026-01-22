@@ -22,7 +22,8 @@ func enable() -> void:
 	$CollisionShape2D.set_deferred("disabled", false)
 
 func damage(amount: float) -> void:
-	$HurtSoundPlayer.play()
+	if (amount > 0):
+		$HurtSoundPlayer.play()
 	
 	current_health = max(current_health - amount, 0)
 	health_changed.emit(current_health, max_health)

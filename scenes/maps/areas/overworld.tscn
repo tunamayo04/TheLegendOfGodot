@@ -1823,7 +1823,8 @@ starting_rotation = 270.0
 
 [node name="FiveRupee" parent="." instance=ExtResource("5_cxmms")]
 position = Vector2(127, 20)
-is_key_item = false
+scale = Vector2(1, 1)
 
 [node name="OneRupee" parent="." instance=ExtResource("6_kebqv")]
 position = Vector2(56, 72)
+scale = Vector2(1, 1)

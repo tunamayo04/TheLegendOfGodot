@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://bw12icmqd87sg"]
 
-[ext_resource type="Script" uid="uid://bcjkr2moq02qk" path="res://scenes/hud_item.gd" id="1_wgrwe"]
+[ext_resource type="Script" uid="uid://bcjkr2moq02qk" path="res://scenes/hud/hud_item.gd" id="1_wgrwe"]
 [ext_resource type="Texture2D" uid="uid://beoitqgjh2k1p" path="res://assets/sprites/hud.png" id="3_wehcx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5p3kc"]

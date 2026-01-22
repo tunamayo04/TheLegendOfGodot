@@ -1,7 +1,7 @@
 [gd_scene load_steps=16 format=3 uid="uid://blexdlovpheg"]
 
 [ext_resource type="Texture2D" uid="uid://beoitqgjh2k1p" path="res://assets/sprites/hud.png" id="1_kkbqx"]
-[ext_resource type="Script" uid="uid://b0ihx1ji0hvgs" path="res://scenes/hud_character.gd" id="2_ntoq2"]
+[ext_resource type="Script" uid="uid://b0ihx1ji0hvgs" path="res://scenes/hud/hud_character.gd" id="2_ntoq2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hd3ao"]
 atlas = ExtResource("1_kkbqx")

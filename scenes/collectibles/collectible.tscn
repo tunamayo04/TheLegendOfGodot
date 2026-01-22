@@ -5,12 +5,12 @@
 [ext_resource type="AudioStream" uid="uid://dreibcq3sfip5" path="res://assets/audio/sfx/Item Obtained.wav" id="3_vpkcn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_irp14"]
+size = Vector2(7, 8)
 
 [node name="Collectible" type="Area2D" groups=["collectibles"]]
+scale = Vector2(4, 4)
 collision_layer = 4
 script = ExtResource("1_lb3xb")
-type = "wooden_sword"
-is_key_item = true
 pickup_sound = ExtResource("3_vpkcn")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="."]
@@ -24,6 +24,7 @@ shape = SubResource("RectangleShape2D_irp14")
 stream = ExtResource("2_irp14")
 
 [node name="PickupSoundPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_vpkcn")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="finished" from="PickupSoundPlayer" to="." method="_on_pickup_sound_player_finished"]

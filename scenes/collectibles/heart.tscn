@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3 uid="uid://c2khd02kgpl7q"]
+
+[ext_resource type="PackedScene" uid="uid://c8lgt61onc1ka" path="res://scenes/collectibles/collectible.tscn" id="1_e2hs0"]
+[ext_resource type="Texture2D" uid="uid://bebdf7bw73v76" path="res://assets/sprites/items.png" id="2_fl51x"]
+[ext_resource type="Script" uid="uid://ddpc2vjxngf3t" path="res://scenes/collectibles/heart.gd" id="2_l5vg6"]
+[ext_resource type="AudioStream" uid="uid://cie7c8tar3si1" path="res://assets/audio/sfx/Health Heart.wav" id="3_fl51x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5vg6"]
+atlas = ExtResource("2_fl51x")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hth4v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l5vg6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="heart" instance=ExtResource("1_e2hs0")]
+script = ExtResource("2_l5vg6")
+pickup_sound = ExtResource("3_fl51x")
+
+[node name="Sprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_hth4v")
+
+[node name="PickupSoundPlayer" parent="." index="3"]
+stream = ExtResource("3_fl51x")
+
+[connection signal="body_entered" from="." to="." method="heart_pick_up"]

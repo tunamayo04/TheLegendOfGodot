@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://co1k4ginh6ilm"]
+[gd_scene load_steps=8 format=3 uid="uid://co1k4ginh6ilm"]
 
 [ext_resource type="Texture2D" uid="uid://bebdf7bw73v76" path="res://assets/sprites/items.png" id="1_aw6ah"]
+[ext_resource type="Script" uid="uid://ba1cfdj7ogk67" path="res://scenes/collectibles/key_item.gd" id="2_b6f8s"]
 [ext_resource type="PackedScene" uid="uid://c8lgt61onc1ka" path="res://scenes/collectibles/collectible.tscn" id="3_b6f8s"]
 [ext_resource type="AudioStream" uid="uid://ddrn3io4mk067" path="res://assets/audio/sfx/Item Received.wav" id="3_vpkcn"]
 
@@ -23,6 +24,9 @@ animations = [{
 size = Vector2(6, 16)
 
 [node name="WoodenSword" instance=ExtResource("3_b6f8s")]
+scale = Vector2(1, 1)
+script = ExtResource("2_b6f8s")
+item_name = ""
 
 [node name="Sprite2D" parent="." index="0"]
 sprite_frames = SubResource("SpriteFrames_b6f8s")
@@ -33,3 +37,5 @@ shape = SubResource("RectangleShape2D_dswgg")
 
 [node name="PickupSoundPlayer" parent="." index="3"]
 stream = ExtResource("3_vpkcn")
+
+[connection signal="body_entered" from="." to="." method="key_item_pick_up"]

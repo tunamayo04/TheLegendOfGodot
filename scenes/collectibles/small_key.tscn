@@ -1,0 +1,34 @@
+[gd_scene load_steps=7 format=3 uid="uid://qa7u247ljhrf"]
+
+[ext_resource type="PackedScene" uid="uid://c8lgt61onc1ka" path="res://scenes/collectibles/collectible.tscn" id="1_xwt6h"]
+[ext_resource type="Texture2D" uid="uid://bebdf7bw73v76" path="res://assets/sprites/items.png" id="2_edphb"]
+[ext_resource type="Script" uid="uid://cbcufo170d3kl" path="res://scenes/collectibles/small_key.gd" id="2_fte4o"]
+[ext_resource type="AudioStream" uid="uid://cie7c8tar3si1" path="res://assets/audio/sfx/Health Heart.wav" id="3_fte4o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fte4o"]
+atlas = ExtResource("2_edphb")
+region = Rect2(240, 0, 8, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4mhpr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fte4o")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="SmallKey" instance=ExtResource("1_xwt6h")]
+scale = Vector2(4, 3.9750679)
+script = ExtResource("2_fte4o")
+pickup_sound = ExtResource("3_fte4o")
+
+[node name="Sprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_4mhpr")
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(0, 0)
+
+[connection signal="body_entered" from="." to="." method="small_key_pick_up"]

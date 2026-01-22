@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://x0sk1qjfqns2"]
 
-[ext_resource type="Script" uid="uid://drnvlnuyxvr6f" path="res://scenes/characters/link/rupee_manager.gd" id="1_gf08u"]
+[ext_resource type="Script" uid="uid://drnvlnuyxvr6f" path="res://scenes/characters/link/inventory_manager.gd" id="1_gf08u"]
 
 [node name="RupeeManager" type="Node"]
 script = ExtResource("1_gf08u")
