@@ -21,7 +21,7 @@ animations = [{
 }]
 
 [node name="SmallKey" instance=ExtResource("1_xwt6h")]
-scale = Vector2(4, 3.9750679)
+scale = Vector2(1, 1)
 script = ExtResource("2_fte4o")
 pickup_sound = ExtResource("3_fte4o")
 

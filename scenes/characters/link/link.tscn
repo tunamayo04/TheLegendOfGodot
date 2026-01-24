@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://b513f0svvwb6u"]
+[gd_scene load_steps=24 format=3 uid="uid://b513f0svvwb6u"]
 
 [ext_resource type="Script" uid="uid://do41pnfc3kpw2" path="res://scenes/characters/link/link.gd" id="2_g77xq"]
 [ext_resource type="Texture2D" uid="uid://b0ag1tx0rcs6q" path="res://assets/sprites/link.png" id="2_oi62t"]
@@ -6,8 +6,16 @@
 [ext_resource type="Script" uid="uid://dtmncds2qsfyv" path="res://scenes/characters/link/camera.gd" id="4_oirdi"]
 [ext_resource type="PackedScene" uid="uid://cuwavniqe7w3l" path="res://scenes/characters/health_component.tscn" id="4_spwdo"]
 [ext_resource type="PackedScene" uid="uid://x0sk1qjfqns2" path="res://scenes/characters/link/inventory_manager.tscn" id="5_lgj31"]
+[ext_resource type="Shader" uid="uid://cihawywbos4aq" path="res://addons/eye_dropper/eye_dropper.gdshader" id="6_g0vu7"]
 [ext_resource type="PackedScene" uid="uid://bjhc4nkxo0lw" path="res://scenes/characters/link/attack_component.tscn" id="7_g0vu7"]
+[ext_resource type="Script" uid="uid://ct3up3iwa7gfx" path="res://scenes/sprite_flicker.gd" id="8_iy6yj"]
 [ext_resource type="PackedScene" uid="uid://ddnhqvwja20uo" path="res://scenes/characters/link/movement_component.tscn" id="8_lgj31"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g0vu7"]
+shader = ExtResource("6_g0vu7")
+shader_parameter/palette_array_size = 3
+shader_parameter/input_palette_array = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/output_palette_array = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_spwdo"]
 atlas = ExtResource("2_oi62t")
@@ -118,12 +126,12 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g77xq"]
-size = Vector2(8, 12.881321)
+size = Vector2(11.178301, 15.762641)
 
 [node name="Link" type="CharacterBody2D" node_paths=PackedStringArray("inventory_manager", "attack_component", "movement_component", "health_component", "camera", "sprite")]
 texture_filter = 1
 scale = Vector2(4, 4)
-collision_mask = 14
+collision_mask = 6
 script = ExtResource("2_g77xq")
 inventory_manager = NodePath("InventoryManager")
 attack_component = NodePath("AttackComponent")
@@ -136,25 +144,39 @@ sprite = NodePath("Sprite")
 sword_beam = ExtResource("3_wjbbv")
 
 [node name="MovementComponent" parent="." instance=ExtResource("8_lgj31")]
+knockback_strength = 100.0
+knockback_decay = 2000.0
 
 [node name="InventoryManager" parent="." instance=ExtResource("5_lgj31")]
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
+material = SubResource("ShaderMaterial_g0vu7")
 sprite_frames = SubResource("SpriteFrames_5b4lc")
 animation = &"walk_down"
+script = ExtResource("8_iy6yj")
+in_palette = PackedColorArray(0.5019608, 0.8156863, 0.0627451, 1, 0.78431374, 0.29803923, 0.047058824, 1, 0.9882353, 0.59607846, 0.21960784, 1)
+out_palettes = Array[PackedColorArray]([PackedColorArray(0.09411765, 0.23529412, 0.36078432, 1, 0, 0.9098039, 0.84705883, 1, 0, 0.5019608, 0.53333336, 1), PackedColorArray(0.84705883, 0.15686275, 0, 1, 0.9882353, 0.9882353, 0.9882353, 1, 0.9882353, 0.59607846, 0.21960784, 1), PackedColorArray(0, 0, 0.65882355, 1, 0.9882353, 0.9882353, 0.9882353, 1, 0.36078432, 0.5803922, 0.9882353, 1)])
+palette_switch_interval = 0.1
 
 [node name="HealthComponent" parent="." instance=ExtResource("4_spwdo")]
 position = Vector2(-1, 1)
-scale = Vector2(0.32093415, 0.38064668)
+scale = Vector2(0.4009344, 0.53064644)
 collision_mask = 8
 max_health = 3.0
 
 [node name="CollisionBox" type="CollisionShape2D" parent="."]
-position = Vector2(-1, 2.0967655)
+position = Vector2(-0.8749999, 1.0000001)
 scale = Vector2(0.7827666, 0.7612937)
 shape = SubResource("RectangleShape2D_g77xq")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position_smoothing_enabled = true
 script = ExtResource("4_oirdi")
+
+[node name="FlashTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="area_entered" from="HealthComponent" to="." method="start_flicker"]
+[connection signal="area_entered" from="HealthComponent" to="MovementComponent" method="hurt_pushback"]
+[connection signal="body_entered" from="HealthComponent" to="HealthComponent" method="_on_body_entered"]

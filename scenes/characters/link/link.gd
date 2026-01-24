@@ -6,9 +6,7 @@ extends CharacterBody2D
 @export var movement_component: MovementComponent
 @export var health_component: HealthComponent
 @export var camera: ShiftingCamera
-@export var sprite: AnimatedSprite2D
-
-var rupees: int
+@export var sprite: FlickerSprite
 
 func _ready() -> void:
 	movement_component.body = self
@@ -17,6 +15,7 @@ func _ready() -> void:
 	attack_component.movement_component = movement_component
 	attack_component.sprite = sprite
 	
+	$FlashTimer.timeout.connect(sprite.disable_flicker)
 	health_component.health_changed.connect(func(current_health: float, max_health: float) -> void: 
 		if current_health < max_health:
 			attack_component.can_use_sword_beam = false
@@ -25,7 +24,6 @@ func _ready() -> void:
 	)
 	
 	call_deferred("connect_collectibles")
-	call_deferred("connect_enemies")
 	
 	get_tree().node_added.connect(_on_node_added)
 	
@@ -33,7 +31,7 @@ func _ready() -> void:
 	GameManager.add_collected_item("wooden_sword")
 	attack_component.call_deferred("equip_item_a", "wooden_sword")
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	camera.move(global_position)
 
 func _physics_process(delta: float) -> void:
@@ -57,14 +55,14 @@ func connect_collectible(collectible: Collectible) -> void:
 	elif collectible is SmallKeyCollectible:
 		collectible.picked_up.connect(pickup_small_key)
 
-func pickup_key_item(item: Collectible) -> void:
-	GameManager.add_collected_item("wooden_sword")
+func pickup_key_item(item: KeyItemCollectible) -> void:
+	GameManager.add_collected_item(item.item_name)
 
 	movement_component.can_move = false
 	sprite.flip_h = false
 	sprite.play("pick_up_one_hand")
 
-	item.global_position += Vector2(-4, -8) * Global.GLOBAL_SCALE
+	item.global_position = global_position + item.pickup_offset * Global.GLOBAL_SCALE
 
 	await item.get_node("PickupSoundPlayer").finished
 	await item.get_node("KeyItemSoundPlayer").finished
@@ -83,11 +81,12 @@ func pickup_heart() -> void:
 func pickup_small_key() -> void:
 	inventory_manager.add_small_key()
 
-func _on_hurt_box_body_entered(body: Node2D) -> void:
-	if body.is_in_group("enemies"):
-		health_component.damage(0.5)
-
 func reset_after_action() -> void:
 	movement_component.can_move = true
 	sprite.play("walk_down")
 	movement_component.facing_direction = Vector2.DOWN
+
+func start_flicker(area: Area2D) -> void:
+	if area is HitBox:
+		$FlashTimer.start(0.3)
+		sprite.enable_flicker()

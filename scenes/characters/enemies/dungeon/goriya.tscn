@@ -1,0 +1,146 @@
+[gd_scene load_steps=19 format=3 uid="uid://blv6c44hqr61g"]
+
+[ext_resource type="PackedScene" uid="uid://dncck2ffs1oxc" path="res://scenes/characters/enemies/enemy.tscn" id="1_yw47h"]
+[ext_resource type="Script" uid="uid://b4bg6l538fgxv" path="res://scenes/characters/enemies/dungeon/goriya.gd" id="2_0g01g"]
+[ext_resource type="Texture2D" uid="uid://n4wp0pfpvyko" path="res://assets/sprites/enemy_death.png" id="2_5er5i"]
+[ext_resource type="Texture2D" uid="uid://bvjn7mk11k5tu" path="res://assets/sprites/dungeon_enemies.png" id="3_0g01g"]
+[ext_resource type="PackedScene" uid="uid://b3a8sii8m5gqd" path="res://scenes/characters/projectiles/boomerang.tscn" id="3_128t0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wq45l"]
+atlas = ExtResource("2_5er5i")
+region = Rect2(0, 0, 15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0a0rl"]
+atlas = ExtResource("2_5er5i")
+region = Rect2(16, 0, 15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cuffl"]
+atlas = ExtResource("2_5er5i")
+region = Rect2(32, 0, 15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qmu3o"]
+atlas = ExtResource("2_5er5i")
+region = Rect2(48, 0, 15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8g8s"]
+atlas = ExtResource("2_5er5i")
+region = Rect2(32, 0, 15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o632i"]
+atlas = ExtResource("2_5er5i")
+region = Rect2(48, 0, 15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7gxkb"]
+atlas = ExtResource("2_5er5i")
+region = Rect2(16, 0, 15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnubg"]
+atlas = ExtResource("2_5er5i")
+region = Rect2(0, 0, 15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_128t0"]
+atlas = ExtResource("3_0g01g")
+region = Rect2(208, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ugf3f"]
+atlas = ExtResource("3_0g01g")
+region = Rect2(242, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vegoi"]
+atlas = ExtResource("3_0g01g")
+region = Rect2(259, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0utru"]
+atlas = ExtResource("3_0g01g")
+region = Rect2(225, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3xed2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wq45l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0a0rl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cuffl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qmu3o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8g8s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o632i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7gxkb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nnubg")
+}],
+"loop": false,
+"name": &"death",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_128t0")
+}],
+"loop": true,
+"name": &"walk_down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ugf3f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vegoi")
+}],
+"loop": true,
+"name": &"walk_sideways",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0utru")
+}],
+"loop": true,
+"name": &"walk_up",
+"speed": 5.0
+}]
+
+[node name="Goriya" instance=ExtResource("1_yw47h")]
+script = ExtResource("2_0g01g")
+speed = 50.0
+boomerang = ExtResource("3_128t0")
+boomerang_speed = 4.0
+enemy_name = "Goriya"
+drop_category = 1
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_3xed2")
+animation = &"walk_down"
+
+[node name="HitBox" parent="." index="1"]
+scale = Vector2(0.74731237, 0.84897727)
+damage = 1.0
+
+[node name="HealthComponent" parent="." index="2"]
+position = Vector2(0, -3.5527137e-15)
+scale = Vector2(0.5740022, 0.7538989)
+max_health = 3.0
+
+[node name="CollisionShape2D" parent="." index="3"]
+position = Vector2(-0.75, 0)
+
+[node name="ChangeDirectionTimer" type="Timer" parent="." index="4"]
+
+[node name="FlipTimer" type="Timer" parent="." index="5"]
+wait_time = 0.1
+autostart = true
+
+[node name="BoomerangTimer" type="Timer" parent="." index="6"]

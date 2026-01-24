@@ -1,0 +1,105 @@
+[gd_scene load_steps=16 format=3 uid="uid://dncck2ffs1oxc"]
+
+[ext_resource type="Script" uid="uid://bnwj1q2y0t304" path="res://scenes/characters/enemies/enemy.gd" id="1_ksqmq"]
+[ext_resource type="Texture2D" uid="uid://n4wp0pfpvyko" path="res://assets/sprites/enemy_death.png" id="3_igr81"]
+[ext_resource type="PackedScene" uid="uid://bhvwmse8w42pa" path="res://scenes/characters/hitbox.tscn" id="5_vwsni"]
+[ext_resource type="PackedScene" uid="uid://cuwavniqe7w3l" path="res://scenes/characters/health_component.tscn" id="6_qcbsp"]
+[ext_resource type="AudioStream" uid="uid://dqfste2tfkhkr" path="res://assets/audio/sfx/Enemy Zapped.wav" id="7_qjgdu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wq45l"]
+atlas = ExtResource("3_igr81")
+region = Rect2(0, 0, 15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0a0rl"]
+atlas = ExtResource("3_igr81")
+region = Rect2(16, 0, 15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cuffl"]
+atlas = ExtResource("3_igr81")
+region = Rect2(32, 0, 15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qmu3o"]
+atlas = ExtResource("3_igr81")
+region = Rect2(48, 0, 15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8g8s"]
+atlas = ExtResource("3_igr81")
+region = Rect2(32, 0, 15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o632i"]
+atlas = ExtResource("3_igr81")
+region = Rect2(48, 0, 15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7gxkb"]
+atlas = ExtResource("3_igr81")
+region = Rect2(16, 0, 15, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnubg"]
+atlas = ExtResource("3_igr81")
+region = Rect2(0, 0, 15, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b5lfu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wq45l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0a0rl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cuffl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qmu3o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8g8s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o632i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7gxkb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nnubg")
+}],
+"loop": false,
+"name": &"death",
+"speed": 8.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ihb4b"]
+size = Vector2(15, 16)
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 18
+script = ExtResource("1_ksqmq")
+enemy_name = "enemy"
+drop_category = 4
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_b5lfu")
+
+[node name="HitBox" parent="." instance=ExtResource("5_vwsni")]
+collision_layer = 8
+
+[node name="HealthComponent" parent="." instance=ExtResource("6_qcbsp")]
+position = Vector2(0, -0.99999994)
+scale = Vector2(0.6000007, 0.6000007)
+collision_layer = 8
+hurt_sound = ExtResource("7_qjgdu")
+death_sound = ExtResource("7_qjgdu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_ihb4b")
+
+[connection signal="health_depleted" from="HealthComponent" to="." method="_on_health_component_health_depleted"]

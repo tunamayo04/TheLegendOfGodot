@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://kxpjcou2nchb"]
+
+[ext_resource type="Script" uid="uid://cdbf8y2at6od0" path="res://scenes/characters/enemies/kill_group.gd" id="1_a7fne"]
+[ext_resource type="AudioStream" uid="uid://cba433ikf7dqy" path="res://assets/audio/sfx/Key Appearance.wav" id="2_yjm7r"]
+[ext_resource type="AudioStream" uid="uid://bm0t3ce03pfcc" path="res://assets/audio/sfx/Door Opened.wav" id="3_d1m1l"]
+
+[node name="KillGroup" type="Node2D"]
+script = ExtResource("1_a7fne")
+
+[node name="DropSFXPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_yjm7r")
+volume_db = 10.0
+
+[node name="DoorSFXPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_d1m1l")
+volume_db = 10.0

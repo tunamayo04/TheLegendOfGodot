@@ -8,3 +8,4 @@ script = ExtResource("1_o1l0g")
 
 [node name="AttackSoundPlayer" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("2_78dpu")
+volume_db = -5.0

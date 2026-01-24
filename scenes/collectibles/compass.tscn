@@ -1,0 +1,42 @@
+[gd_scene load_steps=8 format=3 uid="uid://cvr5irvm0rrsv"]
+
+[ext_resource type="PackedScene" uid="uid://c8lgt61onc1ka" path="res://scenes/collectibles/collectible.tscn" id="1_r3puq"]
+[ext_resource type="Script" uid="uid://ba1cfdj7ogk67" path="res://scenes/collectibles/key_item.gd" id="2_1n70q"]
+[ext_resource type="Texture2D" uid="uid://bebdf7bw73v76" path="res://assets/sprites/items.png" id="3_ta10m"]
+[ext_resource type="AudioStream" uid="uid://ddrn3io4mk067" path="res://assets/audio/sfx/Item Received.wav" id="4_gljck"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r3puq"]
+atlas = ExtResource("3_ta10m")
+region = Rect2(256, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b6f8s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r3puq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dswgg"]
+size = Vector2(11, 12)
+
+[node name="Compass" instance=ExtResource("1_r3puq")]
+scale = Vector2(1, 1)
+script = ExtResource("2_1n70q")
+item_name = "compass_1"
+pickup_offset = Vector2(-4, -12)
+
+[node name="Sprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_b6f8s")
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(-0.5, -1)
+shape = SubResource("RectangleShape2D_dswgg")
+
+[node name="PickupSoundPlayer" parent="." index="3"]
+stream = ExtResource("4_gljck")
+
+[connection signal="body_entered" from="." to="." method="key_item_pick_up"]

@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3 uid="uid://b3a8sii8m5gqd"]
+
+[ext_resource type="PackedScene" uid="uid://b1qkxvo80hct4" path="res://scenes/characters/projectiles/projectile.tscn" id="1_pcuqj"]
+[ext_resource type="Script" uid="uid://2y36gty1poid" path="res://scenes/characters/projectiles/boomerang.gd" id="2_71rnr"]
+[ext_resource type="Texture2D" uid="uid://bvjn7mk11k5tu" path="res://assets/sprites/dungeon_enemies.png" id="2_wqmo6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71rnr"]
+atlas = ExtResource("2_wqmo6")
+region = Rect2(276, 0, 8, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_656hs"]
+atlas = ExtResource("2_wqmo6")
+region = Rect2(285, 0, 8, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ls0px"]
+atlas = ExtResource("2_wqmo6")
+region = Rect2(294, 0, 8, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_djtyh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71rnr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_656hs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ls0px")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Boomerang" instance=ExtResource("1_pcuqj")]
+script = ExtResource("2_71rnr")
+max_distance = 100.0
+travel_time = 1.0
+
+[node name="Sprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_djtyh")
+
+[node name="HitBox" parent="." index="1"]
+damage = 3.0

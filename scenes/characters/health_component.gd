@@ -9,6 +9,8 @@ signal health_depleted
 @export var max_health: float
 @onready var current_health: float = max_health
 
+var is_dead: bool = false
+
 func _ready() -> void:
 	if hurt_sound != null:
 		$HurtSoundPlayer.stream = hurt_sound
@@ -31,6 +33,7 @@ func damage(amount: float) -> void:
 	if (current_health <= 0):
 		health_depleted.emit()
 		$DeathSoundPlayer.play()
+		is_dead = true
 
 func add_max_health(amount: float) -> void:
 	max_health += amount
@@ -45,5 +48,9 @@ func set_health(amount: float) -> void:
 	health_changed.emit(current_health, max_health)
 
 func _on_area_entered(area: Area2D) -> void:
-	if area is HitBox:
+	if area is HitBox and not is_dead:
 		damage(area.damage)
+		
+func _on_body_entered(body: Node2D) -> void:
+	if body is HitBox and not is_dead:
+		damage(body.damage)
