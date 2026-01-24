@@ -157,7 +157,6 @@ animation = &"walk_down"
 script = ExtResource("8_iy6yj")
 in_palette = PackedColorArray(0.5019608, 0.8156863, 0.0627451, 1, 0.78431374, 0.29803923, 0.047058824, 1, 0.9882353, 0.59607846, 0.21960784, 1)
 out_palettes = Array[PackedColorArray]([PackedColorArray(0.09411765, 0.23529412, 0.36078432, 1, 0, 0.9098039, 0.84705883, 1, 0, 0.5019608, 0.53333336, 1), PackedColorArray(0.84705883, 0.15686275, 0, 1, 0.9882353, 0.9882353, 0.9882353, 1, 0.9882353, 0.59607846, 0.21960784, 1), PackedColorArray(0, 0, 0.65882355, 1, 0.9882353, 0.9882353, 0.9882353, 1, 0.36078432, 0.5803922, 0.9882353, 1)])
-palette_switch_interval = 0.1
 
 [node name="HealthComponent" parent="." instance=ExtResource("4_spwdo")]
 position = Vector2(-1, 1)

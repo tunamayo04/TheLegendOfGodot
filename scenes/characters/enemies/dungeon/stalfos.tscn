@@ -1,9 +1,16 @@
-[gd_scene load_steps=15 format=3 uid="uid://bthdmanq4k80a"]
+[gd_scene load_steps=17 format=3 uid="uid://bthdmanq4k80a"]
 
 [ext_resource type="PackedScene" uid="uid://dncck2ffs1oxc" path="res://scenes/characters/enemies/enemy.tscn" id="1_016uc"]
 [ext_resource type="Texture2D" uid="uid://n4wp0pfpvyko" path="res://assets/sprites/enemy_death.png" id="2_3b5av"]
 [ext_resource type="Script" uid="uid://la7yhr3by70s" path="res://scenes/characters/enemies/dungeon/stalfos.gd" id="2_j488b"]
+[ext_resource type="Shader" uid="uid://cihawywbos4aq" path="res://addons/eye_dropper/eye_dropper.gdshader" id="3_eqrai"]
 [ext_resource type="Texture2D" uid="uid://bvjn7mk11k5tu" path="res://assets/sprites/dungeon_enemies.png" id="3_j488b"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j488b"]
+shader = ExtResource("3_eqrai")
+shader_parameter/palette_array_size = 5
+shader_parameter/input_palette_array = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/output_palette_array = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wq45l"]
 atlas = ExtResource("2_3b5av")
@@ -41,7 +48,7 @@ region = Rect2(0, 0, 15, 16)
 atlas = ExtResource("3_j488b")
 region = Rect2(0, 34, 16, 16)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_u8jrq"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_eqrai"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -86,12 +93,11 @@ animations = [{
 
 [node name="Stalfos" instance=ExtResource("1_016uc")]
 script = ExtResource("2_j488b")
-speed = 200.0
-enemy_name = "Stalfos"
-drop_category = 2
+speed = 40.0
 
 [node name="AnimatedSprite2D" parent="." index="0"]
-sprite_frames = SubResource("SpriteFrames_u8jrq")
+material = SubResource("ShaderMaterial_j488b")
+sprite_frames = SubResource("SpriteFrames_eqrai")
 
 [node name="HitBox" parent="." index="1"]
 position = Vector2(-0.99999994, 0)

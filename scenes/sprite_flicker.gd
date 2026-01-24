@@ -3,12 +3,17 @@ extends AnimatedSprite2D
 
 @export var in_palette: PackedColorArray
 @export var out_palettes: Array[PackedColorArray]
-@export var palette_switch_interval: float = 0.3
-@onready var sprite_material: ShaderMaterial = material as ShaderMaterial
+@export var palette_switch_interval: float = 0.1
 
 var flicker_enabled: bool = false
 var current_palette_index: int = 0
 var palette_time: float = 0.0
+var sprite_material: ShaderMaterial
+
+func _ready() -> void:
+	sprite_material = material as ShaderMaterial
+	sprite_material = sprite_material.duplicate()
+	material = sprite_material
 
 func _process(delta: float) -> void:
 	if flicker_enabled:

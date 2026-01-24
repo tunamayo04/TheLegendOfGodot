@@ -10,6 +10,7 @@ signal death
 @export var enemy_name: String
 @export var drop_category: DropCategory
 @export var forced_drop: PackedScene
+@export var flicker_sprite: FlickerSprite
 
 var is_dead: bool = false
 var is_navigating: bool = false
@@ -28,6 +29,7 @@ var drop_list: Dictionary = {
 
 func _ready() -> void:
 	$AnimatedSprite2D.play("default")
+	$FlickerTimer.timeout.connect(flicker_sprite.disable_flicker)
 
 func _on_health_component_health_depleted() -> void:
 	is_dead = true
@@ -57,3 +59,8 @@ func item_drop() -> void:
 	var drop_instance: Collectible = drop.instantiate()
 	drop_instance.global_position = global_position
 	get_tree().current_scene.add_child(drop_instance)
+	
+func start_flicker(area: Area2D) -> void:
+	if area is HitBox:
+		$FlickerTimer.start(0.4)
+		flicker_sprite.enable_flicker()
