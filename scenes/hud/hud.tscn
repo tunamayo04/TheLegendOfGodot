@@ -1,7 +1,8 @@
-[gd_scene load_steps=14 format=3 uid="uid://cuwneaojo1adw"]
+[gd_scene load_steps=15 format=3 uid="uid://cuwneaojo1adw"]
 
 [ext_resource type="Texture2D" uid="uid://beoitqgjh2k1p" path="res://assets/sprites/hud.png" id="1_ahhtf"]
 [ext_resource type="Script" uid="uid://b1kth56b25dig" path="res://scenes/hud/hud.gd" id="1_oo0fn"]
+[ext_resource type="PackedScene" uid="uid://bsw0vjxk7uhw4" path="res://scenes/hud/map/map.tscn" id="2_v7mo4"]
 [ext_resource type="PackedScene" uid="uid://c70odi4ahla65" path="res://scenes/hud/hud_heart.tscn" id="3_5ysmq"]
 [ext_resource type="PackedScene" uid="uid://bw12icmqd87sg" path="res://scenes/hud/hud_item.tscn" id="3_6fi6k"]
 [ext_resource type="PackedScene" uid="uid://blexdlovpheg" path="res://scenes/hud/hud_character.tscn" id="3_uo2fv"]
@@ -49,26 +50,26 @@ func set_full_heart() -> void:
 	texture = full_heart
 "
 
-[node name="CanvasLayer" type="CanvasLayer" node_paths=PackedStringArray("rupees_chars", "small_keys_chars", "item_a", "item_b", "hearts")]
+[node name="CanvasLayer" type="CanvasLayer" node_paths=PackedStringArray("rupees_chars", "small_keys_chars", "item_a", "item_b", "hearts", "map")]
 script = ExtResource("1_oo0fn")
 rupees_chars = NodePath("Background/Rupees")
 small_keys_chars = NodePath("Background/Keys")
 item_a = NodePath("Background/ItemA/HudItem")
 item_b = NodePath("Background/ItemB/HudItem")
 hearts = NodePath("Background/Hearts")
+map = NodePath("Background/Map")
 
 [node name="Background" type="ColorRect" parent="."]
 offset_right = 1024.0
 offset_bottom = 184.0
 color = Color(0, 0, 0, 1)
 
-[node name="ColorRect" type="ColorRect" parent="Background"]
+[node name="Map" parent="Background" instance=ExtResource("2_v7mo4")]
 layout_mode = 0
-offset_left = 54.0
-offset_top = 26.0
-offset_right = 328.0
-offset_bottom = 148.0
-color = Color(0.27752772, 0.27752772, 0.27752772, 1)
+offset_left = 41.0
+offset_top = 24.0
+offset_right = 323.0
+offset_bottom = 149.0
 
 [node name="Rupees" type="Sprite2D" parent="Background"]
 texture_filter = 1

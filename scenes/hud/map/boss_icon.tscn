@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dhb8g6msmdeyc"]
+
+[node name="PlayerIcon" type="ColorRect"]
+offset_right = 11.0
+offset_bottom = 10.0
+color = Color(0.49631912, 0, 0.102644734, 1)

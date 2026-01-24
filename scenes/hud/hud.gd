@@ -7,6 +7,7 @@ extends CanvasLayer
 @export var item_b: HudItem
 @export var hearts: Node2D
 @export var player: Player
+@export var map: Map
 
 @onready var health: HealthComponent = player.health_component
 @onready var inventory_manager: InventoryManager = player.inventory_manager
@@ -19,6 +20,7 @@ func _ready() -> void:
 	
 	player.attack_component.item_equipped_a.connect(_update_item_a)
 	player.attack_component.item_equipped_b.connect(_update_item_b)
+	player.camera.room_changed.connect(map.move_player)
 	
 	_update_hearts(health.current_health, health.max_health)
 

@@ -1,0 +1,18 @@
+[gd_scene load_steps=5 format=3 uid="uid://bsw0vjxk7uhw4"]
+
+[ext_resource type="Script" uid="uid://b5imi3vynu2rk" path="res://scenes/hud/map/map.gd" id="1_20q4x"]
+[ext_resource type="PackedScene" uid="uid://dw33xvankw6jb" path="res://scenes/hud/map/dungeon_room.tscn" id="2_u1l2w"]
+[ext_resource type="PackedScene" uid="uid://dewohpym0g0yn" path="res://scenes/hud/map/player_icon.tscn" id="3_6tin7"]
+[ext_resource type="PackedScene" uid="uid://dhb8g6msmdeyc" path="res://scenes/hud/map/boss_icon.tscn" id="4_vthsx"]
+
+[node name="Map" type="ColorRect"]
+offset_left = 54.0
+offset_top = 26.0
+offset_right = 328.0
+offset_bottom = 148.0
+color = Color(0.27752772, 0.27752772, 0.27752772, 1)
+script = ExtResource("1_20q4x")
+dungeon_room = ExtResource("2_u1l2w")
+player_icon = ExtResource("3_6tin7")
+boss_icon = ExtResource("4_vthsx")
+margin = 4.0

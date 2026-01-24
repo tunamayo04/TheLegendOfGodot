@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dw33xvankw6jb"]
+
+[node name="DungeonRoom" type="ColorRect"]
+offset_top = 112.0
+offset_right = 27.0
+offset_bottom = 122.0
+color = Color(0.071999975, 0.2922455, 0.9309953, 1)

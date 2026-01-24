@@ -34,6 +34,10 @@ func equip_item_b(item: String) -> void:
 	item_equipped_b.emit(item)
 
 func use_item(item: PackedScene) -> void:
+	if not $AttackCooldown.is_stopped():
+		return
+		
+	$AttackCooldown.start()
 	movement_component.can_move = false
 	var starting_animation: StringName = sprite.animation
 
@@ -72,11 +76,13 @@ func use_item(item: PackedScene) -> void:
 	
 	# Sword beam
 	if can_use_sword_beam:
-		var beam: Projectile = sword_beam.instantiate()
-		beam.global_position = weapon.global_position
-		beam.global_rotation = weapon.global_rotation
-		get_tree().current_scene.add_child(beam)
-		beam.impulse(movement_component.facing_direction * sword_beam_speed)
+		if $SwordBeamCooldown.is_stopped():
+			var beam: Projectile = sword_beam.instantiate()
+			beam.global_position = weapon.global_position
+			beam.global_rotation = weapon.global_rotation
+			get_tree().current_scene.add_child(beam)
+			beam.impulse(movement_component.facing_direction * sword_beam_speed)
+			$SwordBeamCooldown.start()
 
 	await get_tree().create_timer(0.2).timeout
 

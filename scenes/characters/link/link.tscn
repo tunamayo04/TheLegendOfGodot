@@ -126,7 +126,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g77xq"]
-size = Vector2(11.178301, 15.762641)
+size = Vector2(9.900781, 10.836817)
 
 [node name="Link" type="CharacterBody2D" node_paths=PackedStringArray("inventory_manager", "attack_component", "movement_component", "health_component", "camera", "sprite")]
 texture_filter = 1
@@ -166,7 +166,7 @@ collision_mask = 8
 max_health = 3.0
 
 [node name="CollisionBox" type="CollisionShape2D" parent="."]
-position = Vector2(-0.8749999, 1.0000001)
+position = Vector2(-1.1250001, 1.875)
 scale = Vector2(0.7827666, 0.7612937)
 shape = SubResource("RectangleShape2D_g77xq")
 
