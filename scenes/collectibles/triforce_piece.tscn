@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://dogsej7ojd4an"]
+
+[ext_resource type="PackedScene" uid="uid://c8lgt61onc1ka" path="res://scenes/collectibles/collectible.tscn" id="1_e7ufs"]
+[ext_resource type="Texture2D" uid="uid://bebdf7bw73v76" path="res://assets/sprites/items.png" id="2_51w8l"]
+[ext_resource type="Script" uid="uid://ba1cfdj7ogk67" path="res://scenes/collectibles/key_item.gd" id="2_jmom5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jmom5"]
+atlas = ExtResource("2_51w8l")
+region = Rect2(272, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51w8l"]
+atlas = ExtResource("2_51w8l")
+region = Rect2(272, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dhkhq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jmom5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51w8l")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="TriforcePiece" instance=ExtResource("1_e7ufs")]
+script = ExtResource("2_jmom5")
+item_type = 3
+pickup_offset = Vector2(0, 16)
+
+[node name="Sprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_dhkhq")
+frame_progress = 0.7740925
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(0, 0)
+
+[connection signal="body_entered" from="." to="." method="key_item_pick_up"]

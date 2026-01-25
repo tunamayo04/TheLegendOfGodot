@@ -10,7 +10,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jmxl0"]
 shader = ExtResource("2_8e52f")
-shader_parameter/palette_array_size = 5
+shader_parameter/palette_array_size = 7
 shader_parameter/input_palette_array = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/output_palette_array = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 
@@ -84,7 +84,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ihb4b"]
-size = Vector2(15, 16)
+size = Vector2(22, 15)
 
 [node name="Enemy" type="CharacterBody2D" node_paths=PackedStringArray("flicker_sprite")]
 collision_layer = 8
@@ -99,8 +99,8 @@ texture_filter = 1
 material = SubResource("ShaderMaterial_jmxl0")
 sprite_frames = SubResource("SpriteFrames_b5lfu")
 script = ExtResource("4_mxrkf")
-in_palette = PackedColorArray(0.84705883, 0.15686275, 0, 1, 0.9882353, 0.59607846, 0.21960784, 1, 0.9882353, 0.9882353, 0.9882353, 1, 0, 0, 0.65882355, 1, 0.36078432, 0.5803922, 0.9882353, 1)
-out_palettes = Array[PackedColorArray]([PackedColorArray(0, 0, 0.65882355, 1, 0.36078432, 0.5803922, 0.9882353, 1, 1, 1, 1, 1, 0.84705883, 0.15686275, 0, 1, 0.9882353, 0.59607846, 0.21960784, 1), PackedColorArray(0.5019608, 0.8156863, 0.0627451, 1, 0.9882353, 0.59607846, 0.21960784, 1, 0.78431374, 0.29803923, 0.047058824, 1, 0.5019608, 0.8156863, 0.0627451, 1, 0.9882353, 0.59607846, 0.21960784, 1), PackedColorArray(0.09411765, 0.23529412, 0.36078432, 1, 0, 0.5019608, 0.53333336, 1, 0, 0.9098039, 0.84705883, 1, 0.09411765, 0.23529412, 0.36078432, 1, 0, 0.5019608, 0.53333336, 1)])
+in_palette = PackedColorArray(0.84705883, 0.15686275, 0, 1, 0.9882353, 0.59607846, 0.21960784, 1, 0.9882353, 0.9882353, 0.9882353, 1, 0, 0, 0.65882355, 1, 0.36078432, 0.5803922, 0.9882353, 1, 0.5019608, 0.8156863, 0.0627451, 1, 0, 0.3137255, 0, 1)
+out_palettes = Array[PackedColorArray]([PackedColorArray(0, 0, 0.65882355, 1, 0.36078432, 0.5803922, 0.9882353, 1, 1, 1, 1, 1, 0.84705883, 0.15686275, 0, 1, 0.9882353, 0.59607846, 0.21960784, 1, 0.9882353, 0.59607846, 0.21960784, 1, 0.5019608, 0.8156863, 0.0627451, 1), PackedColorArray(0.5019608, 0.8156863, 0.0627451, 1, 0.9882353, 0.59607846, 0.21960784, 1, 0.78431374, 0.29803923, 0.047058824, 1, 0.5019608, 0.8156863, 0.0627451, 1, 0.9882353, 0.59607846, 0.21960784, 1, 0.36078432, 0.5803922, 0.9882353, 1, 0, 0, 0.65882355, 1), PackedColorArray(0.09411765, 0.23529412, 0.36078432, 1, 0, 0.5019608, 0.53333336, 1, 0, 0.9098039, 0.84705883, 1, 0.09411765, 0.23529412, 0.36078432, 1, 0, 0.5019608, 0.53333336, 1, 0.84705883, 0.15686275, 0, 1)])
 
 [node name="HitBox" parent="." instance=ExtResource("5_vwsni")]
 collision_layer = 8
@@ -116,6 +116,8 @@ death_sound = ExtResource("7_qjgdu")
 shape = SubResource("RectangleShape2D_ihb4b")
 
 [node name="FlickerTimer" type="Timer" parent="."]
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
 
 [connection signal="area_entered" from="HealthComponent" to="." method="start_flicker"]
 [connection signal="health_depleted" from="HealthComponent" to="." method="_on_health_component_health_depleted"]

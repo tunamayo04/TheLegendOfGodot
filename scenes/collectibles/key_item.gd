@@ -3,7 +3,7 @@ extends Collectible
 
 signal picked_up(item: Collectible)
 
-@export var item_name: String
+@export var item_type: InventoryManager.KeyItems
 @export var pickup_offset: Vector2
 
 func key_item_pick_up(body: Node2D) -> void:

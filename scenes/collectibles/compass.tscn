@@ -26,7 +26,7 @@ size = Vector2(11, 12)
 [node name="Compass" instance=ExtResource("1_r3puq")]
 scale = Vector2(1, 1)
 script = ExtResource("2_1n70q")
-item_name = "compass_1"
+item_type = 1
 pickup_offset = Vector2(-4, -12)
 
 [node name="Sprite2D" parent="." index="0"]

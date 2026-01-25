@@ -17,6 +17,7 @@ func _ready() -> void:
 	
 	inventory_manager.rupees_changed.connect(_update_rupees)
 	inventory_manager.small_keys_changed.connect(_update_small_keys)
+	inventory_manager.key_item_picked_up.connect(_update_map)
 	
 	player.attack_component.item_equipped_a.connect(_update_item_a)
 	player.attack_component.item_equipped_b.connect(_update_item_b)
@@ -77,3 +78,10 @@ func _update_small_keys(keys: int) -> void:
 	
 	for i: int in range(0, 3):
 		characters[i].texture = characters[i].char_dict[keys_str[i]]
+
+func _update_map(item: InventoryManager.KeyItems) -> void:
+	print_debug(item)
+	if item == InventoryManager.KeyItems.MAP:
+		map.toggle_map_nodes(true)
+	elif item == InventoryManager.KeyItems.COMPASS:
+		map.toggle_boss_node(true)

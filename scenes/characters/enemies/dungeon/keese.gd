@@ -9,6 +9,7 @@ func _ready() -> void:
 	super._ready()
 
 	$ChangeDirectionTimer.timeout.connect(change_direction)
+	$AnimatedSprite2D.play("default")
 	
 	change_direction()
 	

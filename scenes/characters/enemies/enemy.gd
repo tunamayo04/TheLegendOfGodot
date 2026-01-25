@@ -28,7 +28,6 @@ var drop_list: Dictionary = {
 }
 
 func _ready() -> void:
-	$AnimatedSprite2D.play("default")
 	$FlickerTimer.timeout.connect(flicker_sprite.disable_flicker)
 
 func _on_health_component_health_depleted() -> void:

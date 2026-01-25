@@ -1,6 +1,8 @@
 class_name Player
 extends CharacterBody2D
 
+signal triforce_picked_up
+
 @export var inventory_manager: InventoryManager
 @export var attack_component: AttackComponent
 @export var movement_component: MovementComponent
@@ -54,9 +56,15 @@ func connect_collectible(collectible: Collectible) -> void:
 		collectible.picked_up.connect(pickup_key_item)
 	elif collectible is SmallKeyCollectible:
 		collectible.picked_up.connect(pickup_small_key)
+	elif collectible is HeartContainer:
+		collectible.picked_up.connect(pickup_heart_container)
 
 func pickup_key_item(item: KeyItemCollectible) -> void:
-	GameManager.add_collected_item(item.item_name)
+	if item.item_type == InventoryManager.KeyItems.TRIFORCE_PIECE:
+		pickup_triforce_piece(item)
+		return
+		
+	inventory_manager.pickup_key_item(item.item_type)
 
 	movement_component.can_move = false
 	sprite.flip_h = false
@@ -66,11 +74,21 @@ func pickup_key_item(item: KeyItemCollectible) -> void:
 
 	await item.get_node("PickupSoundPlayer").finished
 	await item.get_node("KeyItemSoundPlayer").finished
-	
-	attack_component.equip_item_a("wooden_sword")
 
 	item.queue_free()
 	reset_after_action()
+	
+func pickup_triforce_piece(piece: KeyItemCollectible) -> void:
+	movement_component.can_move = false
+	sprite.flip_h = false
+	sprite.play("pick_up_two_hands")
+	
+	piece.global_position = global_position + piece.pickup_offset * Global.GLOBAL_SCALE
+
+	await piece.get_node("PickupSoundPlayer").finished
+	await piece.get_node("KeyItemSoundPlayer").finished
+	
+	triforce_picked_up.emit()
 
 func pickup_rupee(value: int) -> void:
 	inventory_manager.add_rupees(value)
@@ -80,6 +98,9 @@ func pickup_heart() -> void:
 	
 func pickup_small_key() -> void:
 	inventory_manager.add_small_key()
+
+func pickup_heart_container() -> void:
+	health_component.add_max_health(1)
 
 func reset_after_action() -> void:
 	movement_component.can_move = true

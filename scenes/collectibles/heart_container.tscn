@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3 uid="uid://5q27oyuyuufh"]
+
+[ext_resource type="PackedScene" uid="uid://c8lgt61onc1ka" path="res://scenes/collectibles/collectible.tscn" id="1_18jhm"]
+[ext_resource type="Script" uid="uid://etw0trbbt7hj" path="res://scenes/collectibles/heart_container.gd" id="2_18jhm"]
+[ext_resource type="AudioStream" uid="uid://cie7c8tar3si1" path="res://assets/audio/sfx/Health Heart.wav" id="3_i3tcw"]
+[ext_resource type="Texture2D" uid="uid://bebdf7bw73v76" path="res://assets/sprites/items.png" id="4_0vf6y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_18jhm"]
+atlas = ExtResource("4_0vf6y")
+region = Rect2(24, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hth4v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_18jhm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="heart" instance=ExtResource("1_18jhm")]
+script = ExtResource("2_18jhm")
+pickup_sound = ExtResource("3_i3tcw")
+
+[node name="Sprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_hth4v")
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(-0.5, -0.5)
+
+[connection signal="body_entered" from="." to="." method="heart_pick_up"]

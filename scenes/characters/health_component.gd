@@ -27,7 +27,7 @@ func damage(amount: float) -> void:
 	if (amount > 0):
 		$HurtSoundPlayer.play()
 	
-	current_health = max(current_health - amount, 0)
+	current_health = min(max(current_health - amount, 0), max_health)
 	health_changed.emit(current_health, max_health)
 	
 	if (current_health <= 0):
@@ -37,6 +37,7 @@ func damage(amount: float) -> void:
 
 func add_max_health(amount: float) -> void:
 	max_health += amount
+	current_health = max_health
 	health_changed.emit(current_health, max_health)
 
 func replete_health() -> void:

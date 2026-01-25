@@ -48,6 +48,7 @@ func physics_process(delta: float) -> void:
 func hurt_pushback(enemy: Node2D) -> void:
 	if enemy is HitBox:
 		var pushback_direction: Vector2 = get_opposite_cardinal_direction(body.global_position, enemy.global_position)
+		print_debug(pushback_direction)
 		knockback_velocity = pushback_direction * knockback_strength * 10
 
 func get_opposite_cardinal_direction(from_a: Vector2, to_b: Vector2) -> Vector2:

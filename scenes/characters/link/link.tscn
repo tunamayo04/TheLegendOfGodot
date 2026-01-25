@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://b513f0svvwb6u"]
+[gd_scene load_steps=25 format=3 uid="uid://b513f0svvwb6u"]
 
 [ext_resource type="Script" uid="uid://do41pnfc3kpw2" path="res://scenes/characters/link/link.gd" id="2_g77xq"]
 [ext_resource type="Texture2D" uid="uid://b0ag1tx0rcs6q" path="res://assets/sprites/link.png" id="2_oi62t"]
@@ -20,6 +20,10 @@ shader_parameter/output_palette_array = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0,
 [sub_resource type="AtlasTexture" id="AtlasTexture_spwdo"]
 atlas = ExtResource("2_oi62t")
 region = Rect2(208, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iy6yj"]
+atlas = ExtResource("2_oi62t")
+region = Rect2(224, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g77xq"]
 atlas = ExtResource("2_oi62t")
@@ -66,6 +70,14 @@ animations = [{
 "loop": false,
 "name": &"pick_up_one_hand",
 "speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iy6yj")
+}],
+"loop": true,
+"name": &"pick_up_two_hands",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -144,7 +156,7 @@ sprite = NodePath("Sprite")
 sword_beam = ExtResource("3_wjbbv")
 
 [node name="MovementComponent" parent="." instance=ExtResource("8_lgj31")]
-knockback_strength = 100.0
+knockback_strength = 60.0
 knockback_decay = 2000.0
 
 [node name="InventoryManager" parent="." instance=ExtResource("5_lgj31")]

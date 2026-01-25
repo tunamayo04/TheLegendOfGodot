@@ -16,3 +16,7 @@ dungeon_room = ExtResource("2_u1l2w")
 player_icon = ExtResource("3_6tin7")
 boss_icon = ExtResource("4_vthsx")
 margin = 4.0
+
+[node name="MapNodes" type="Node2D" parent="."]
+
+[node name="BossNode" type="Node2D" parent="."]

@@ -94,6 +94,7 @@ animations = [{
 [node name="Stalfos" instance=ExtResource("1_016uc")]
 script = ExtResource("2_j488b")
 speed = 40.0
+drop_category = 2
 
 [node name="AnimatedSprite2D" parent="." index="0"]
 material = SubResource("ShaderMaterial_j488b")

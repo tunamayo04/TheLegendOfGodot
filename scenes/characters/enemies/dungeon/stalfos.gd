@@ -1,4 +1,4 @@
-class_name Stalfos
+class_name Aquamentus
 extends Enemy
 
 @export var speed: float

@@ -9,11 +9,12 @@
 [node name="Main" type="Node2D"]
 script = ExtResource("1_tbgi4")
 
-[node name="Dungeon1" parent="." instance=ExtResource("2_tbgi4")]
+[node name="Dungeon1" parent="." node_paths=PackedStringArray("player") instance=ExtResource("2_tbgi4")]
 scale = Vector2(4, 4)
+player = NodePath("../Link")
 
 [node name="Link" parent="." groups=["player"] instance=ExtResource("2_sugp2")]
-position = Vector2(520, 505)
+position = Vector2(511, 505)
 
 [node name="Hud" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_sugp2")]
 player = NodePath("../Link")

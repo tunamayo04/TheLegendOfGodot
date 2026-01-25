@@ -7,7 +7,7 @@ func _ready() -> void:
 	$Sprite2D.play()
 
 func impulse(impulsion: Vector2) -> void:
-	movement_vector = impulsion
+		movement_vector = impulsion
 	
 func _process(delta: float) -> void:
 	global_position += movement_vector * delta
